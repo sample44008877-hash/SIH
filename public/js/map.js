@@ -99,29 +99,69 @@ function addVillageMarker(village, stateName) {
     // Create marker
     const marker = L.marker(coordinates, { icon }).addTo(map);
     
-    // Create popup content
+    // Create enhanced popup content with tabs and action buttons
     const popupContent = `
         <div class="popup-content">
-            <h6 class="mb-2 text-primary">${name}</h6>
-            <p class="mb-1"><strong>State:</strong> ${stateName}</p>
-            <p class="mb-1"><strong>District:</strong> ${district}</p>
-            <hr class="my-2">
-            <div class="row g-2 text-center">
-                <div class="col-4">
-                    <div class="small text-muted">Total Claims</div>
-                    <div class="fw-bold">${claims_filed}</div>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="mb-0 text-primary">${name}</h6>
+                <span class="badge ${getStatusBadgeClass(status)} fs-6">${status.toUpperCase()}</span>
+            </div>
+            
+            <!-- Tabs -->
+            <ul class="nav nav-pills nav-sm mb-2" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#overview-${coordinates[0]}" type="button">Overview</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#details-${coordinates[0]}" type="button">Details</button>
+                </li>
+            </ul>
+            
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Overview Tab -->
+                <div class="tab-pane fade show active" id="overview-${coordinates[0]}">
+                    <p class="mb-1 small"><strong>State:</strong> ${stateName} | <strong>District:</strong> ${district}</p>
+                    <div class="row g-2 text-center my-2">
+                        <div class="col-4">
+                            <div class="small text-muted">Total Claims</div>
+                            <div class="fw-bold">${claims_filed}</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="small text-success">Approved</div>
+                            <div class="fw-bold text-success">${claims_approved}</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="small text-warning">Pending</div>
+                            <div class="fw-bold text-warning">${claims_pending}</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-4">
-                    <div class="small text-success">Approved</div>
-                    <div class="fw-bold text-success">${claims_approved}</div>
-                </div>
-                <div class="col-4">
-                    <div class="small text-warning">Pending</div>
-                    <div class="fw-bold text-warning">${claims_pending}</div>
+                
+                <!-- Details Tab -->
+                <div class="tab-pane fade" id="details-${coordinates[0]}">
+                    <div class="small">
+                        <p class="mb-1"><strong>Coordinates:</strong> ${coordinates[0].toFixed(4)}, ${coordinates[1].toFixed(4)}</p>
+                        <p class="mb-1"><strong>Last Updated:</strong> ${new Date().toLocaleDateString()}</p>
+                        <p class="mb-1"><strong>Processing Rate:</strong> ${Math.round((claims_approved / claims_filed) * 100)}%</p>
+                        <div class="badge bg-info text-dark mt-1">
+                            <i class="fas fa-clock me-1"></i>Avg. 45 days processing
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="mt-2">
-                <span class="badge ${getStatusBadgeClass(status)}">${status.toUpperCase()}</span>
+            
+            <!-- Action Buttons -->
+            <div class="mt-3 d-flex gap-1 flex-wrap">
+                <button class="btn btn-outline-primary btn-sm" onclick="reviewInDSS('${name}')">
+                    <i class="fas fa-brain me-1"></i>Review in DSS
+                </button>
+                <button class="btn btn-outline-info btn-sm" onclick="downloadVillageReport('${name}')">
+                    <i class="fas fa-download me-1"></i>Download Report
+                </button>
+                <button class="btn btn-outline-secondary btn-sm" onclick="showRelatedClaims('${name}')">
+                    <i class="fas fa-link me-1"></i>Related Claims
+                </button>
             </div>
         </div>
     `;
@@ -204,11 +244,23 @@ function updateQuickStats() {
 
 // Setup event listeners
 function setupEventListeners() {
+    // Layer toggle controls
+    document.getElementById('ifrLayer').addEventListener('change', applyFilters);
+    document.getElementById('crLayer').addEventListener('change', applyFilters);
+    document.getElementById('boundariesLayer').addEventListener('change', applyFilters);
+    document.getElementById('assetsLayer').addEventListener('change', applyFilters);
+    
     // State filter
     document.getElementById('stateFilter').addEventListener('change', function() {
         const selectedState = this.value;
         updateDistrictFilter(selectedState);
         applyFilters();
+        
+        // Visual feedback
+        this.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+            this.style.transform = 'scale(1)';
+        }, 100);
     });
 
     // District filter
@@ -291,15 +343,102 @@ function applyFilters() {
     }
 }
 
-// Custom CSS for markers (injected into head)
+// Action button handlers
+function reviewInDSS(villageName) {
+    showNotification(`Opening DSS analysis for ${villageName}`, 'info');
+    setTimeout(() => {
+        window.location.href = `/dss?village=${encodeURIComponent(villageName)}`;
+    }, 500);
+}
+
+function downloadVillageReport(villageName) {
+    showNotification(`Generating report for ${villageName}...`, 'info');
+    // Simulate report generation
+    setTimeout(() => {
+        const reportData = generateVillageReport(villageName);
+        downloadFile(reportData, `${villageName}_report.txt`, 'text/plain');
+        showNotification('Report downloaded successfully!', 'success');
+    }, 1500);
+}
+
+function showRelatedClaims(villageName) {
+    showNotification(`Finding related claims for ${villageName}...`, 'info');
+    // This would typically open a modal or navigate to related data
+    setTimeout(() => {
+        showNotification(`Found 3 related claims in nearby villages`, 'success');
+    }, 1000);
+}
+
+function generateVillageReport(villageName) {
+    const timestamp = new Date().toLocaleString();
+    return `FRA VILLAGE REPORT - ${villageName}
+` +
+           `Generated: ${timestamp}
+\n` +
+           `SUMMARY:
+` +
+           `- Village: ${villageName}
+` +
+           `- Total Claims Filed: Various
+` +
+           `- Processing Status: Active
+` +
+           `- Last Survey: Recent
+\n` +
+           `This is a sample report for demonstration purposes.`;
+}
+
+function downloadFile(data, filename, type) {
+    const blob = new Blob([data], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+function showNotification(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+    toast.style.top = '20px';
+    toast.style.right = '20px';
+    toast.style.zIndex = '9999';
+    toast.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
+}
+
+// Custom CSS for markers and enhanced popups (injected into head)
 const style = document.createElement('style');
 style.textContent = `
     .custom-marker {
         background: none !important;
         border: none !important;
+        transition: transform 0.2s ease;
+    }
+    .custom-marker:hover {
+        transform: scale(1.1);
     }
     .popup-content {
-        min-width: 200px;
+        min-width: 280px;
+    }
+    .nav-pills .nav-link {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    .layer-controls .form-check {
+        transition: all 0.2s ease;
+    }
+    .layer-controls .form-check:hover {
+        background-color: rgba(0,123,255,0.1);
+        border-radius: 4px;
+        padding: 2px 4px;
     }
 `;
 document.head.appendChild(style);

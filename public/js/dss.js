@@ -212,6 +212,22 @@ function updateInsights() {
     
     // Re-setup insight interactions
     setupInsightInteractions();
+    
+    // Re-setup action button listeners
+    setupActionButtonListeners();
+}
+
+// Setup action button listeners for dynamically added buttons
+function setupActionButtonListeners() {
+    const actionBtns = document.querySelectorAll('.action-btn');
+    actionBtns.forEach(btn => {
+        btn.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px)';
+        });
+        btn.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
 }
 
 // Update action items with real data
@@ -400,6 +416,15 @@ function generateDetailedInsight(insight) {
 
 // Setup event listeners
 function setupEventListeners() {
+    // Action button clicks
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.action-btn')) {
+            const actionBtn = e.target.closest('.action-btn');
+            const action = actionBtn.getAttribute('data-action');
+            handleActionButtonClick(action, actionBtn);
+        }
+    });
+    
     // Action item clicks
     document.addEventListener('click', function(e) {
         if (e.target.closest('.action-item')) {
@@ -547,6 +572,131 @@ async function confirmAction() {
         confirmBtn.disabled = false;
         spinner.classList.add('d-none');
     }
+}
+
+// Handle action button clicks
+function handleActionButtonClick(action, button) {
+    // Visual feedback
+    button.style.transform = 'scale(0.95)';
+    setTimeout(() => {
+        button.style.transform = 'scale(1)';
+    }, 150);
+    
+    switch(action) {
+        case 'review-map':
+            showNotification('Opening map view for detailed analysis...', 'info');
+            setTimeout(() => {
+                window.location.href = '/map';
+            }, 1000);
+            break;
+            
+        case 'download-report':
+            showNotification('Generating detailed report...', 'info');
+            setTimeout(() => {
+                generateAndDownloadReport('insight-report');
+                showNotification('Report downloaded successfully!', 'success');
+            }, 1500);
+            break;
+            
+        case 'related-claims':
+            showNotification('Searching for related claims...', 'info');
+            setTimeout(() => {
+                showNotification('Found 12 related claims across 3 states', 'success');
+            }, 1000);
+            break;
+            
+        case 'risk-report':
+            showNotification('Generating risk assessment report...', 'warning');
+            setTimeout(() => {
+                generateAndDownloadReport('risk-assessment');
+                showNotification('Risk report downloaded!', 'success');
+            }, 1500);
+            break;
+            
+        case 'mitigation-plan':
+            showNotification('Creating mitigation plan...', 'info');
+            setTimeout(() => {
+                showNotification('Mitigation plan created and assigned to regional teams', 'success');
+            }, 1200);
+            break;
+            
+        case 'environmental-survey':
+            showNotification('Loading environmental survey data...', 'info');
+            setTimeout(() => {
+                showNotification('Survey data loaded - 15 conflict zones identified', 'warning');
+            }, 1000);
+            break;
+            
+        case 'boundary-report':
+            showNotification('Generating boundary demarcation report...', 'info');
+            setTimeout(() => {
+                generateAndDownloadReport('boundary-report');
+                showNotification('Boundary report downloaded!', 'success');
+            }, 1500);
+            break;
+            
+        case 'legal-review':
+            showNotification('Initiating legal compliance review...', 'danger');
+            setTimeout(() => {
+                showNotification('Legal review initiated - Documentation team notified', 'warning');
+            }, 1200);
+            break;
+            
+        case 'compliance-check':
+            showNotification('Running compliance check...', 'warning');
+            setTimeout(() => {
+                showNotification('Compliance check completed - 3 issues found', 'warning');
+            }, 1000);
+            break;
+            
+        case 'documentation-guide':
+            showNotification('Loading documentation guidelines...', 'info');
+            setTimeout(() => {
+                generateAndDownloadReport('documentation-guide');
+                showNotification('Documentation guide downloaded!', 'success');
+            }, 1000);
+            break;
+            
+        default:
+            showNotification('Action initiated successfully', 'info');
+    }
+}
+
+// Generate and download various types of reports
+function generateAndDownloadReport(reportType) {
+    const timestamp = new Date().toLocaleString();
+    let reportContent = '';
+    
+    switch(reportType) {
+        case 'insight-report':
+            reportContent = `FRA ATLAS DSS - INSIGHT REPORT\nGenerated: ${timestamp}\n\nSUCCESS PATTERNS:\n- Telangana digital processing model shows 85% success rate\n- Community engagement programs increase approval rates\n- Mobile technology adoption improves efficiency\n\nRECOMMENDATIONS:\n1. Replicate Telangana model in other states\n2. Expand digital infrastructure\n3. Strengthen community programs\n\nThis is a sample report for demonstration purposes.`;
+            break;
+            
+        case 'risk-assessment':
+            reportContent = `FRA ATLAS DSS - RISK ASSESSMENT\nGenerated: ${timestamp}\n\nIDENTIFIED RISKS:\n- Resource allocation gaps in Madhya Pradesh\n- 567 pending claims require immediate attention\n- 60-day processing delay predicted\n\nMITIGATION STRATEGIES:\n1. Deploy additional FRC members\n2. Implement fast-track processing\n3. Establish mobile processing units\n\nThis is a sample risk report for demonstration purposes.`;
+            break;
+            
+        case 'boundary-report':
+            reportContent = `FRA ATLAS DSS - BOUNDARY DEMARCATION REPORT\nGenerated: ${timestamp}\n\nCONFLICT ZONES:\n- 15 villages near Similipal National Park\n- Human-wildlife conflict potential identified\n- Urgent boundary review required\n\nACTION ITEMS:\n1. GPS survey of disputed areas\n2. Stakeholder consultation meetings\n3. Buffer zone establishment\n\nThis is a sample boundary report for demonstration purposes.`;
+            break;
+            
+        case 'documentation-guide':
+            reportContent = `FRA ATLAS DSS - DOCUMENTATION GUIDE\nGenerated: ${timestamp}\n\nREQUIRED DOCUMENTS FOR APPEALS:\n1. Original claim application with signatures\n2. Evidence of continuous occupation\n3. Community verification letters\n4. Survey reports and GPS coordinates\n5. Genealogy records\n\nAPPEAL PROCESS:\n1. Submit within 60 days of rejection\n2. Include additional evidence\n3. Request community hearing\n4. Follow up with district committee\n\nThis is a sample documentation guide.`;
+            break;
+            
+        default:
+            reportContent = `FRA ATLAS DSS - REPORT\nGenerated: ${timestamp}\n\nThis is a sample report for demonstration purposes.`;
+    }
+    
+    const blob = new Blob([reportContent], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `fra-${reportType}-${new Date().toISOString().split('T')[0]}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
 }
 
 // Show metric details

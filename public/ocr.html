@@ -158,6 +158,10 @@
                                         <div>
                                             <div class="fw-semibold" id="fileName"></div>
                                             <small class="text-muted" id="fileSize"></small>
+                                            <div class="mt-1">
+                                                <span class="badge bg-info" id="documentType">Document Type: Analyzing...</span>
+                                                <span class="badge bg-success ms-1" id="confidenceLevel" style="display: none;">Confidence: 95%</span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -228,6 +232,36 @@
                     <div class="card-body">
                         <div class="extracted-text" id="extractedText">
                             Upload and process a document to see extracted text here...
+                        </div>
+                        
+                        <!-- Processing Statistics -->
+                        <div class="mt-3 d-none" id="processingStats">
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <div class="text-center p-2 bg-light rounded">
+                                        <small class="text-muted">Words Extracted</small>
+                                        <div class="fw-bold" id="wordCount">0</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="text-center p-2 bg-light rounded">
+                                        <small class="text-muted">Processing Time</small>
+                                        <div class="fw-bold" id="processingTime">0s</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="text-center p-2 bg-light rounded">
+                                        <small class="text-muted">Accuracy</small>
+                                        <div class="fw-bold text-success" id="accuracy">95%</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="text-center p-2 bg-light rounded">
+                                        <small class="text-muted">Format</small>
+                                        <div class="fw-bold" id="documentFormat">-</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
