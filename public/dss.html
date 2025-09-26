@@ -16,6 +16,7 @@
         />
         <!-- Custom CSS -->
         <link href="css/style.css" rel="stylesheet" />
+        <link rel="icon" type="image/x-icon" href="./attached_assets/favicon.ico">
         <style>
             .insight-card {
                 border-left: 4px solid;
@@ -185,9 +186,6 @@
                         <li class="nav-item">
                             <a class="nav-link active" href="dss">DSS</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="about">About</a>
-                        </li>
                     </ul>
                 </div>
             </div>
@@ -332,7 +330,7 @@
                                                     ></div>
                                                 </div>
                                                 <small class="text-muted"
-                                                    >Confidence: 85% | Impact:
+                                                    Impact:
                                                     High | Timeline: 6
                                                     months</small
                                                 >
@@ -416,7 +414,7 @@
                                                     ></div>
                                                 </div>
                                                 <small class="text-muted"
-                                                    >Confidence: 70% | Risk
+                                                    > Risk
                                                     Level: Medium | Action
                                                     Required: 30 days</small
                                                 >
@@ -491,7 +489,7 @@
                                                     ></div>
                                                 </div>
                                                 <small class="text-muted"
-                                                    >Confidence: 78% | Priority:
+                                                    > Priority:
                                                     Medium | Survey
                                                     Required</small
                                                 >
@@ -565,7 +563,7 @@
                                                     ></div>
                                                 </div>
                                                 <small class="text-muted"
-                                                    >Confidence: 92% | Legal
+                                                    >Legal
                                                     Risk: High | Immediate
                                                     Action Required</small
                                                 >
@@ -608,10 +606,8 @@
                             </div>
                         </div>
                     </div>
-                </div>
 
                 <!-- Action Items Panel -->
-                <div class="col-lg-4">
                     <div class="card border-0 shadow-sm mb-4">
                         <div class="card-header bg-white">
                             <h6 class="mb-0">
@@ -763,11 +759,7 @@
         <!-- Toast Notification Container -->
         <div class="toast-container"></div>
 
-        <!-- Update Indicator -->
-        <div class="update-indicator">
-            <i class="fas fa-sync-alt me-2"></i>
-            <span>Updating insights...</span>
-        </div>
+        
 
         <!-- Loading Overlay -->
         <div
@@ -852,9 +844,7 @@
                             data-bs-dismiss="modal"
                         ></button>
                     </div>
-                    <div class="modal-body" id="actionModalContent">
-                        <!-- Dynamic content will be loaded here -->
-                    </div>
+                   
                     <div class="modal-footer">
                         <button
                             type="button"
