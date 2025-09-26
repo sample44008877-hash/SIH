@@ -1,4 +1,4 @@
-// FRA Atlas DSS - Map Dashboard JavaScript
+// AranyaQuest - Map Dashboard JavaScript
 
 // Global variables
 let map;

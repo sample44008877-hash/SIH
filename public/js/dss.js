@@ -1,4 +1,4 @@
-// FRA Atlas DSS - Decision Support System JavaScript
+// AranyaQuest - Decision Support System JavaScript
 
 // Global variables
 let refreshInterval;
@@ -669,23 +669,23 @@ function generateAndDownloadReport(reportType) {
     
     switch(reportType) {
         case 'insight-report':
-            reportContent = `FRA ATLAS DSS - INSIGHT REPORT\nGenerated: ${timestamp}\n\nSUCCESS PATTERNS:\n- Telangana digital processing model shows 85% success rate\n- Community engagement programs increase approval rates\n- Mobile technology adoption improves efficiency\n\nRECOMMENDATIONS:\n1. Replicate Telangana model in other states\n2. Expand digital infrastructure\n3. Strengthen community programs\n\nThis is a sample report for demonstration purposes.`;
+            reportContent = `ARANYAQUEST - INSIGHT REPORT\nGenerated: ${timestamp}\n\nSUCCESS PATTERNS:\n- Telangana digital processing model shows 85% success rate\n- Community engagement programs increase approval rates\n- Mobile technology adoption improves efficiency\n\nRECOMMENDATIONS:\n1. Replicate Telangana model in other states\n2. Expand digital infrastructure\n3. Strengthen community programs\n\nThis is a sample report for demonstration purposes.`;
             break;
             
         case 'risk-assessment':
-            reportContent = `FRA ATLAS DSS - RISK ASSESSMENT\nGenerated: ${timestamp}\n\nIDENTIFIED RISKS:\n- Resource allocation gaps in Madhya Pradesh\n- 567 pending claims require immediate attention\n- 60-day processing delay predicted\n\nMITIGATION STRATEGIES:\n1. Deploy additional FRC members\n2. Implement fast-track processing\n3. Establish mobile processing units\n\nThis is a sample risk report for demonstration purposes.`;
+            reportContent = `ARANYAQUEST - RISK ASSESSMENT\nGenerated: ${timestamp}\n\nIDENTIFIED RISKS:\n- Resource allocation gaps in Madhya Pradesh\n- 567 pending claims require immediate attention\n- 60-day processing delay predicted\n\nMITIGATION STRATEGIES:\n1. Deploy additional FRC members\n2. Implement fast-track processing\n3. Establish mobile processing units\n\nThis is a sample risk report for demonstration purposes.`;
             break;
             
         case 'boundary-report':
-            reportContent = `FRA ATLAS DSS - BOUNDARY DEMARCATION REPORT\nGenerated: ${timestamp}\n\nCONFLICT ZONES:\n- 15 villages near Similipal National Park\n- Human-wildlife conflict potential identified\n- Urgent boundary review required\n\nACTION ITEMS:\n1. GPS survey of disputed areas\n2. Stakeholder consultation meetings\n3. Buffer zone establishment\n\nThis is a sample boundary report for demonstration purposes.`;
+            reportContent = `ARANYAQUEST - BOUNDARY DEMARCATION REPORT\nGenerated: ${timestamp}\n\nCONFLICT ZONES:\n- 15 villages near Similipal National Park\n- Human-wildlife conflict potential identified\n- Urgent boundary review required\n\nACTION ITEMS:\n1. GPS survey of disputed areas\n2. Stakeholder consultation meetings\n3. Buffer zone establishment\n\nThis is a sample boundary report for demonstration purposes.`;
             break;
             
         case 'documentation-guide':
-            reportContent = `FRA ATLAS DSS - DOCUMENTATION GUIDE\nGenerated: ${timestamp}\n\nREQUIRED DOCUMENTS FOR APPEALS:\n1. Original claim application with signatures\n2. Evidence of continuous occupation\n3. Community verification letters\n4. Survey reports and GPS coordinates\n5. Genealogy records\n\nAPPEAL PROCESS:\n1. Submit within 60 days of rejection\n2. Include additional evidence\n3. Request community hearing\n4. Follow up with district committee\n\nThis is a sample documentation guide.`;
+            reportContent = `ARANYAQUEST - DOCUMENTATION GUIDE\nGenerated: ${timestamp}\n\nREQUIRED DOCUMENTS FOR APPEALS:\n1. Original claim application with signatures\n2. Evidence of continuous occupation\n3. Community verification letters\n4. Survey reports and GPS coordinates\n5. Genealogy records\n\nAPPEAL PROCESS:\n1. Submit within 60 days of rejection\n2. Include additional evidence\n3. Request community hearing\n4. Follow up with district committee\n\nThis is a sample documentation guide.`;
             break;
             
         default:
-            reportContent = `FRA ATLAS DSS - REPORT\nGenerated: ${timestamp}\n\nThis is a sample report for demonstration purposes.`;
+            reportContent = `ARANYAQUEST - REPORT\nGenerated: ${timestamp}\n\nThis is a sample report for demonstration purposes.`;
     }
     
     const blob = new Blob([reportContent], { type: 'text/plain' });
@@ -769,7 +769,7 @@ function convertToCSV(data) {
 
 // Generate text report
 function generateTextReport(data) {
-    let report = 'FRA Atlas DSS Insights Report\n';
+    let report = 'AranyaQuest Insights Report\n';
     report += '=' .repeat(40) + '\n\n';
     report += `Generated: ${new Date().toLocaleString()}\n\n`;
     

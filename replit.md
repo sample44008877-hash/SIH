@@ -1,4 +1,4 @@
-# FRA Atlas DSS - Forest Rights Act Decision Support System
+# AranyaQuest - Forest Rights Act Decision Support System
 
 ## Overview
 This is a comprehensive web application designed for monitoring and managing Forest Rights Act (FRA) implementation across India. It was originally developed as a government hackathon prototype to streamline FRA processes and improve transparency in forest rights administration.
@@ -34,6 +34,7 @@ This is a comprehensive web application designed for monitoring and managing For
 
 ## Recent Changes
 - 2025-09-23: Successfully imported and configured for Replit environment
+- 2025-09-26: Rebranded from FRA Atlas DSS to AranyaQuest
 - Dependencies installed and server verified working
 - Deployment configuration set up for autoscale deployment
 - All API endpoints tested and functional

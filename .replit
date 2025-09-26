@@ -12,10 +12,10 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "FRA Atlas DSS Server"
+args = "AranyaQuest Server"
 
 [[workflows.workflow]]
-name = "FRA Atlas DSS Server"
+name = "AranyaQuest Server"
 author = "agent"
 
 [[workflows.workflow.tasks]]
@@ -31,7 +31,7 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
-localPort = 37273
+localPort = 34451
 externalPort = 3000
 
 [[ports]]

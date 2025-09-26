@@ -1,4 +1,4 @@
-// FRA Atlas DSS - OCR Document Processing JavaScript
+// AranyaQuest - OCR Document Processing JavaScript
 
 // Global variables
 let currentFile = null;

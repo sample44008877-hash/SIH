@@ -1,4 +1,4 @@
-// FRA Atlas DSS - Statistics Dashboard JavaScript
+// AranyaQuest - Statistics Dashboard JavaScript
 
 // Global variables for charts
 let statusPieChart;
